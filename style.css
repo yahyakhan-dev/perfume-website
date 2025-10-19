@@ -1,0 +1,138 @@
+*:root{
+    --bg:#050505;
+    --panel:#0d0d0d;
+    --muted:#bdbdbd;
+    --accent:#d4af37;
+    --card-w:260px; /* card width */
+    --card-h:360px; /* card height */
+  }
+  
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  
+  /* layout helpers */
+  .container{ width:90%; max-width:1180px; margin:0 auto; }
+  
+  /* header */
+  .site-header{ background:#070707; border-bottom:1px solid rgba(255,255,255,0.03); }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .brand{ font-weight:700; color:#fff; letter-spacing:0.4px }
+  .brand span{ color:var(--accent); margin-left:6px }
+  
+  /* nav */
+  nav a{ color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px }
+  nav a:hover{ color:var(--accent) }
+  
+  /* hero */
+  .hero{
+    padding:90px 0 70px;
+    background: url('./header') center/cover no-repeat;
+    text-align:center;
+  }
+  .hero-content h1{ font-size:44px; margin:0 0 10px; text-shadow:0 4px 20px rgba(0,0,0,0.7); }
+  .hero-content p{ color:var(--muted); margin-bottom:18px; font-size:16px }
+  .cta{ background:var(--accent); color:#0a0a0a; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700 }
+  
+  /* products */
+  .products{ padding:60px 0 80px; text-align:center; }
+  .products h2{ font-size:28px; margin-bottom:26px; }
+  
+  /* slider container */
+  .slider-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:center;
+  }
+  
+  /* slider viewport */
+  .slider{
+    display:flex;
+    overflow:hidden;
+    width:100%;
+    scroll-behavior:smooth;
+    padding:10px 0;
+  }
+  
+  /* card */
+  .card{
+    flex: 0 0 var(--card-w);
+    height: var(--card-h);
+    background:var(--panel);
+    border-radius:12px;
+    margin:0 10px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+  }
+  
+  /* image area */
+  .card-media{
+    width:100%;
+    height:60%;
+    background:#111;
+  }
+  .card-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  
+  /* card body */
+  .card-body{ padding:14px; text-align:center; width:100%; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+  .card-body h3{ margin:0; font-size:16px; color:#fff }
+  .price{ color:var(--accent); font-weight:700; margin-top:6px }
+  .btn{ background:var(--accent); color:#0a0a0a; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-weight:700 }
+  .btn:hover{ filter:brightness(.95) }
+  
+  /* arrows */
+  .slider-btn{
+    width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,0.06); color:#fff; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.6);
+  }
+  .slider-btn:hover{ background:rgba(255,255,255,0.12) }
+  
+  /* dots */
+  .dots{ margin-top:18px; display:flex; gap:8px; justify-content:center }
+  .dots button{ width:10px; height:10px; border-radius:50%; border:none; background:rgba(255,255,255,0.08) }
+  .dots button.active{ background:var(--accent) }
+
+  footer {
+    width: 100%;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+  }
+  
+  
+  /* responsive breakpoints */
+  @media (max-width:1000px){
+    :root{ --card-w:230px; --card-h:340px; }
+    .hero-content h1{ font-size:36px }
+  }
+  @media (max-width:700px){
+    :root{ --card-w:200px; --card-h:320px; }
+    .header-inner{ padding:10px 0 }
+    nav{ display:none } /* simplify nav on small screens */
+    .hero{ padding:60px 0 }
+  }
+  @media (max-width:480px){
+    :root{ --card-w:170px; --card-h:300px; }
+    .hero-content h1{ font-size:22px }
+    .cta{ padding:8px 14px }
+  }
+  
